@@ -1,9 +1,19 @@
 import { motion } from 'framer-motion';
-import ResumeDropzone from './Dropzone'
+import ResumeDropzone from './Dropzone';
+import AnalyzeButton from './ui/AnalyzeButton';
 
-export default function Hero() {
+interface HeroProps {
+  selectedFile: File | null;
+  onFileAccepted: (file: File) => void;
+  onClear: () => void;
+  onAnalyze: () => void;
+  isAnalyzing: boolean;
+}
+
+export default function Hero({ selectedFile, onFileAccepted, onClear, onAnalyze, isAnalyzing }: HeroProps) {
   return (
-    <div
+    <section
+      id="upload"
       style={{ fontFamily: "'Google Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}
       className="flex flex-col items-center pt-30 gap-6 min-h-screen bg-linear-to-br from-white via-rose-100 to-cyan-50 px-4"
     >
@@ -34,9 +44,18 @@ export default function Hero() {
         transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
         className="w-full"
       >
-        <ResumeDropzone />
+        <ResumeDropzone onFileProcessed={onFileAccepted} onClear={onClear} />
       </motion.div>
+
+      {selectedFile && (
+        <div className="w-full max-w-md mx-auto px-4">
+          <AnalyzeButton onClick={onAnalyze} disabled={!selectedFile} isLoading={isAnalyzing} />
+          <p className="text-center text-sm text-slate-500 mt-3">
+            {isAnalyzing ? 'Analyzing your resume, please wait...' : 'Click analyze to generate your resume performance report.'}
+          </p>
+        </div>
+      )}
       
-    </div>
+    </section>
   );
 }

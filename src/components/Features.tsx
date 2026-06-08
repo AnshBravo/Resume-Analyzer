@@ -31,6 +31,7 @@ export default function Features() {
 
   return (
     <section 
+      id="about"
       style={{ fontFamily: "'Google Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}
       className="w-full max-w-5xl mx-auto px-6 py-24 flex flex-col items-center gap-16"
     >

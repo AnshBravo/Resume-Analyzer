@@ -1,58 +1,22 @@
-import { useState, useRef, } from 'react';
-import type { DragEvent, ChangeEvent} from 'react'
 import { motion } from 'framer-motion';
+import { useResumeDropzone } from '../hooks/useResumeDropZone';
 
-export default function ResumeDropzone() {
-  const [isDragActive, setIsDragActive] = useState<boolean>(false);
-  const [file, setFile] = useState<File | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+interface ResumeDropzoneProps {
+  onFileProcessed?: (file: File) => void;
+  onClear?: () => void;
+}
 
-  // Handle drag events with React's DragEvent type
-  const handleDrag = (e: DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (e.type === "dragenter" || e.type === "dragover") {
-      setIsDragActive(true);
-    } else if (e.type === "dragleave") {
-      setIsDragActive(false);
-    }
-  };
-
-  // Handle dropped files
-  const handleDrop = (e: DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragActive(false);
-
-    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-      validateAndSetFile(e.dataTransfer.files[0]);
-    }
-  };
-
-  // Handle file selection via click with React's ChangeEvent type
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    e.preventDefault();
-    if (e.target.files && e.target.files[0]) {
-      validateAndSetFile(e.target.files[0]);
-    }
-  };
-
-  // Validation helper enforcing PDF and DOCX
-  const validateAndSetFile = (selectedFile: File) => {
-    const allowedTypes = [
-      'application/pdf', 
-      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-    ];
-    if (allowedTypes.includes(selectedFile.type)) {
-      setFile(selectedFile);
-    } else {
-      alert("Please upload a PDF or DOCX file.");
-    }
-  };
-
-  const onButtonClick = () => {
-    fileInputRef.current?.click();
-  };
+export default function ResumeDropzone({ onFileProcessed, onClear }: ResumeDropzoneProps) {
+  const {
+    file,
+    isDragActive,
+    fileInputRef,
+    handleDrag,
+    handleDrop,
+    handleChange,
+    triggerFileBrowser,
+    clearFile
+  } = useResumeDropzone({ onFileAccepted: onFileProcessed });
 
   return (
     <div className="w-full max-w-md mx-auto mt-8 px-4">
@@ -69,14 +33,14 @@ export default function ResumeDropzone() {
         onDragOver={handleDrag}
         onDragLeave={handleDrag}
         onDrop={handleDrop}
-        onClick={onButtonClick}
+        onClick={triggerFileBrowser}
         animate={{
-          scale: isDragActive ? 1.02 : 1,
-          borderColor: isDragActive ? '#6366f1' : '#e2e8f0',
-          backgroundColor: isDragActive ? 'rgba(243, 244, 246, 0.6)' : 'rgba(255, 255, 255, 0.7)'
-        }}
+  scale: isDragActive ? 1.01 : 1,
+  borderColor: isDragActive ? '#9f1239' : 'rgba(251, 113, 133, 0.2)', // rose-800 to rose-100/40
+  backgroundColor: isDragActive ? 'rgba(254, 242, 244, 0.6)' : 'rgba(255, 255, 255, 0.6)' // rose-50 to white/60
+}}
         transition={{ duration: 0.2 }}
-        className="border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer backdrop-blur-sm shadow-sm transition-colors duration-200 flex flex-col items-center justify-center min-h-[200px]"
+        className="border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer backdrop-blur-sm shadow-sm flex flex-col items-center justify-center min-h-[200px]"
       >
         {file ? (
           /* File Uploaded State */
@@ -84,13 +48,16 @@ export default function ResumeDropzone() {
             <svg className="mx-auto h-12 w-12 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <p className="text-sm font-semibold text-slate-800 truncate max-w-[250px] mx-auto">
+            <p className="text-sm font-semibold text-slate-800 truncate max-w-62.5 mx-auto">
               {file.name}
             </p>
             <button 
               onClick={(e) => { 
                 e.stopPropagation(); 
-                setFile(null); 
+                clearFile(); 
+                if (onClear) {
+                  onClear();
+                }
               }}
               className="text-xs font-medium text-rose-500 hover:underline mt-1"
             >

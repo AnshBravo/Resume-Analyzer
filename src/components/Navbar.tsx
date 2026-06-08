@@ -1,6 +1,5 @@
-import React from 'react'
-import {motion} from 'framer-motion'
-
+import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 
 const Navbar = () => {
   return (
@@ -11,8 +10,16 @@ const Navbar = () => {
     className='flex justify-between px-4 py-4 mx-2 rounded-full items-center fixed bg-white top-4 left-0 right-0 z-10 shadow-md'>
         <h1 className='font-bold text-xl tracking-tight bg-linear-to-r from-rose-900 via-red-950 to-rose-600 bg-clip-text text-transparent'>Ryzer</h1>
         <ul className="flex gap-5">
-            <li className="px-3.5 py-1.5 text-sm font-medium text-[#5E5C6C] rounded-lg border-2 border-rose-800 hover:text-rose-950 hover:bg-rose-100/40 active:scale-98 transition-all duration-200 cursor-pointer">Upload Resume</li>
-            <li className="px-3.5 py-1.5 text-sm font-medium text-[#5E5C6C] rounded-lg border-2 border-rose-800 hover:text-rose-950 hover:bg-rose-100/40 active:scale-98 transition-all duration-200 cursor-pointer">About</li>
+            <li>
+              <Link to="/#upload" className="px-3.5 py-1.5 text-sm font-medium text-[#5E5C6C] rounded-lg border-2 border-rose-800 hover:text-rose-950 hover:bg-rose-100/40 active:scale-98 transition-all duration-200 inline-flex items-center">
+                Upload Resume
+              </Link>
+            </li>
+            <li>
+              <Link to="/#about" className="px-3.5 py-1.5 text-sm font-medium text-[#5E5C6C] rounded-lg border-2 border-rose-800 hover:text-rose-950 hover:bg-rose-100/40 active:scale-98 transition-all duration-200 inline-flex items-center">
+                About
+              </Link>
+            </li>
         </ul>
     </motion.div>
   )
