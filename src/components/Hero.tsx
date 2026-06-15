@@ -10,12 +10,15 @@ interface HeroProps {
   isAnalyzing: boolean;
 }
 
+
+
 export default function Hero({ selectedFile, onFileAccepted, onClear, onAnalyze, isAnalyzing }: HeroProps) {
+
   return (
     <section
       id="upload"
       style={{ fontFamily: "'Google Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}
-      className="flex flex-col items-center pt-30 gap-6 min-h-screen bg-linear-to-br from-white via-rose-100 to-cyan-50 px-4"
+      className="flex flex-col items-center pt-30 pb-10 gap-6 min-h-screen bg-linear-to-br from-white via-rose-100 to-cyan-50 px-4"
     >
       
       {/* Heading: Animates immediately */}

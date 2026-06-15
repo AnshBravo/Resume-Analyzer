@@ -38,7 +38,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ report, onBack }) 
           <ArrowLeft size={14} />
           <span>Upload different file</span>
         </button>
-        <span className="text-xs font-mono text-rose-300 tracking-widest uppercase">Report · Complete</span>
+        <span className="text-xs font-bold  tracking-widest uppercase bg-linear-to-r from-rose-900 via-red-950 to-rose-600 bg-clip-text text-transparent">Report · Complete</span>
       </div>
 
       <div className="max-w-5xl mx-auto mt-10 grid gap-6">
